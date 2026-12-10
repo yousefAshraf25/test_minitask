@@ -24,6 +24,11 @@ def test_get_tasks_returns_all_tasks(sample_tasks):
     assert get_tasks(sample_tasks) == ["Read book", "Write report", "Buy groceries"]
 
 
+def test_get_tasks_with_one_task():
+    """REQ-LIST-03: Listing a one-task list returns that task."""
+    assert get_tasks(["Study"]) == ["Study"]
+
+
 def test_remove_existing_task(sample_tasks):
     """REQ-REMOVE-01: Removing an existing task returns True and removes it."""
     assert remove_task(sample_tasks, "Write report") is True
