@@ -19,3 +19,23 @@ def get_tasks(tasks):
     if not isinstance(tasks, list):
         raise TypeError("tasks must be a list")
     return tasks.copy()
+
+
+def remove_task(tasks, task):
+    """Remove the first exact match; return True if it was found."""
+    if not isinstance(tasks, list):
+        raise TypeError("tasks must be a list")
+    if not isinstance(task, str):
+        raise TypeError("task must be a string")
+    try:
+        tasks.remove(task)
+        return True
+    except ValueError:
+        return False
+
+
+def count_tasks(tasks):
+    """Return the number of tasks."""
+    if not isinstance(tasks, list):
+        raise TypeError("tasks must be a list")
+    return len(tasks)
