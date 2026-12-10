@@ -39,3 +39,15 @@ def count_tasks(tasks):
     if not isinstance(tasks, list):
         raise TypeError("tasks must be a list")
     return len(tasks)
+
+
+def search_tasks(tasks, query):
+    """Return tasks containing query, ignoring letter case."""
+    if not isinstance(tasks, list):
+        raise TypeError("tasks must be a list")
+    if not isinstance(query, str):
+        raise TypeError("query must be a string")
+    query = query.strip()
+    if not query:
+        raise ValueError("query cannot be empty")
+    return [task for task in tasks if query.casefold() in task.casefold()]
