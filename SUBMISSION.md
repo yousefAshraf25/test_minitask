@@ -50,4 +50,4 @@ Latest result before this documentation-only commit: **13 passed**.
 
 ## Git verification transcript
 
-The repository's final status and commit history are recorded in `git_status_and_log.txt`.
+Final verification is shown in the hand-in transcript provided with this project.
