@@ -2,42 +2,51 @@
 
 ## Repository and Git Evidence
 
+**GitHub Repository:** https://github.com/yousefAshraf25/test_minitask
+
 - The starter project is included in the Git history.
-- The repository contains meaningful commits for adding, removing, counting, searching, and renaming tasks.
+- The repository contains meaningful commits for adding, removing, counting, searching, renaming, and completing tasks.
 - Feature branches used:
   - `feature/task-search`
   - `feature/rename-task`
-- The rename feature was developed and tested on its feature branch, then successfully merged into `main`.
-- The final merge commit is `9d7c8e0`.
-- The working tree is clean.
-- See `submission/GIT_TRANSCRIPT.txt` for Git verification evidence.
+  - `feature/task-count-display`
+  - `feature/task-completion-status`
+- The task-renaming feature was developed and merged into `main`.
+- PR #1: Add readable task count display — successfully merged.
+- PR #2: Add task completion status — successfully merged.
+- Latest merge commit: `ac7cc37`.
+- The working tree is clean, and `main` is synchronized with `origin/main`.
+
+See `submission/GIT_TRANSCRIPT.txt` for Git evidence.
 
 ## Maintenance Category Examples
 
-See `submission/MAINTENANCE_EXAMPLES.md` for examples of requested changes, risks, and verification activities.
+See `submission/MAINTENANCE_EXAMPLES.md` for examples of maintenance categories, requested changes, risks, and verification activities.
 
 ## Tests
 
 Run the complete test suite:
 
 ```bash
-python -m pytest -v
+python -m pytest -v --ignore=./submission/TEST_OUTPUT.txt
 ```
 
-**Latest result: 18 passed.**
+**Latest previously confirmed result: 25 passed.**
 
 The tests cover:
 - Empty, one-task, and multiple-task lists.
 - Normal, edge, and exception cases.
 - A four-input parametrized search test.
 - A reusable `sample_tasks` fixture.
-- Task renaming, including successful renaming, missing tasks, whitespace trimming, empty replacement names, and invalid replacement types.
+- Task renaming and validation.
+- Task counting and readable task-count formatting.
+- Task completion status.
 
 ## Defect Demonstration
 
-The intentionally defective implementation is isolated under `defect_demo/before/`. It is not part of the main application.
+The intentionally defective implementation is isolated under `defect_demo/`. It is not part of the main application.
 
-The expected-count test demonstrates the failure before correction and passes against the fixed implementation under `defect_demo/after/`.
+The expected-count test demonstrates the failure before correction and passes against the fixed implementation.
 
 Run the demonstrations separately:
 
@@ -46,23 +55,16 @@ python -m pytest -v defect_demo/before/count_defect_check.py
 python -m pytest -v defect_demo/after/count_defect_check.py
 ```
 
-See:
-- `defect_demo/BEFORE_FIX_OUTPUT.txt`
-- `defect_demo/AFTER_FIX_OUTPUT.txt`
-- `submission/TEST_OUTPUT.txt`
+See the defect demonstration output files and `submission/TEST_OUTPUT.txt`, if they are present in the repository.
 
-## Local Issue and Pull Request Simulation
+## GitHub Issues and Pull Requests
 
-The repository has no configured Git remote. Therefore, the issue, pull request, and review are documented as local submission artifacts rather than live GitHub actions.
+The project uses GitHub for feature development and pull requests.
 
-Evidence files:
+- PR #1 — Add readable task count display: merged.
+- PR #2 — Add task completion status: merged.
 
-- `submission/ISSUE_DESCRIPTION.md`
-- `submission/PR_DESCRIPTION.md`
-- `submission/PR_REVIEW_COMMENTS.md`
-- `submission/COLLABORATION_SIMULATION.md`
-- `.github/ISSUE_TEMPLATE/improvement.md`
-- `.github/PULL_REQUEST_TEMPLATE.md`
+The files `ISSUE_DESCRIPTION.md` and `PR_REVIEW_COMMENTS.md` provide supporting documentation and examples. Local review examples should not be described as actual online reviews unless they were posted on GitHub.
 
 ## Feature Branch Commands
 
@@ -74,28 +76,31 @@ git switch main
 git merge feature/rename-task
 ```
 
+The same feature-branch workflow was used for other features.
+
 ## Branch Diagram
 
 ```text
 main
   |
-  o  Existing MiniTask history
+  o Existing MiniTask history
   |
-  o  Merge: feature/task-search
+  o Merge: feature/task-search
   |
-  o  Existing tests and documentation
-  |\
-  | o  feature/rename-task
-  | o  feat: add task renaming with tests
-  |/
-  o  9d7c8e0 — Merge branch 'feature/rename-task'
+  o Merge: feature/rename-task
   |
-  o  Final verified main branch
+  o Merge: PR #1 - task count display
+  |
+  o Merge: PR #2 - task completion status
+  |
+  o ac7cc37 — Latest merge commit
 ```
 
 ## Final Verification
 
-- Branch: `main`
+- Current branch: `main`
+- Remote: `origin/main`
 - Working tree: clean
-- Test result: 18 passed
-- Rename feature: merged successfully
+- PR #1: merged
+- PR #2: merged
+- Latest previously confirmed test result: 25 passed
