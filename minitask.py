@@ -40,6 +40,16 @@ def count_tasks(tasks):
         raise TypeError("tasks must be a list")
     return len(tasks)
 
+def format_task_count(tasks):
+    """Return a readable message describing the number of tasks."""
+    total = count_tasks(tasks)
+
+    if total == 0:
+        return "No tasks"
+    if total == 1:
+        return "1 task"
+    return f"{total} tasks"
+
 
 def search_tasks(tasks, query):
     """Return tasks containing query, ignoring letter case."""
