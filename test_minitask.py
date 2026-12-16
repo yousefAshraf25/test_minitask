@@ -8,6 +8,9 @@ from minitask import (
     remove_task,
     rename_task,
     search_tasks,
+    add_task,
+    complete_task,
+    count_tasks,
 )
 
 
@@ -115,3 +118,20 @@ def test_format_task_count_multiple_tasks():
 def test_format_task_count_rejects_invalid_input():
     with pytest.raises(TypeError, match="tasks must be a list"):
         format_task_count("Study")
+
+def test_complete_existing_task(sample_tasks):
+    assert complete_task(sample_tasks, "Read book") is True
+    assert sample_tasks[0] == "[Done] Read book"
+
+
+def test_complete_missing_task_does_not_change_list(sample_tasks):
+    before = sample_tasks.copy()
+    assert complete_task(sample_tasks, "Missing") is False
+    assert sample_tasks == before
+
+
+def test_complete_task_twice_does_not_duplicate_status():
+    tasks = ["Read book"]
+    complete_task(tasks, "Read book")
+    complete_task(tasks, "[Done] Read book")
+    assert tasks == ["[Done] Read book"]
