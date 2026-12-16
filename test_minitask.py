@@ -2,17 +2,14 @@ import pytest
 
 from minitask import (
     add_task,
+    complete_task,
     count_tasks,
     format_task_count,
     get_tasks,
     remove_task,
     rename_task,
     search_tasks,
-    add_task,
-    complete_task,
-    count_tasks,
 )
-
 
 @pytest.fixture
 def sample_tasks():
