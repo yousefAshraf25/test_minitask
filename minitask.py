@@ -51,3 +51,22 @@ def search_tasks(tasks, query):
     if not query:
         raise ValueError("query cannot be empty")
     return [task for task in tasks if query.casefold() in task.casefold()]
+
+
+def rename_task(tasks, old_task, new_task):
+    """Rename the first exact task match; return True if it was found."""
+    if not isinstance(tasks, list):
+        raise TypeError("tasks must be a list")
+    if not isinstance(old_task, str):
+        raise TypeError("old_task must be a string")
+    if not isinstance(new_task, str):
+        raise TypeError("new_task must be a string")
+    new_task = new_task.strip()
+    if not new_task:
+        raise ValueError("new_task cannot be empty")
+    try:
+        index = tasks.index(old_task)
+    except ValueError:
+        return False
+    tasks[index] = new_task
+    return True
