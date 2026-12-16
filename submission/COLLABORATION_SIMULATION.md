@@ -9,4 +9,4 @@ The repository has no configured Git remote in the supplied archive. The issue a
 - Review comments: `PR_REVIEW_COMMENTS.md`
 - Feature branch: `feature/rename-task`
 
-The implementation and its tests are committed on the feature branch. The branch is intentionally not merged into `main`, matching the state before a PR is accepted.
+The implementation and its tests were committed on the feature branch, reviewed through the local simulation, and subsequently merged into main in commit 9d7c8e0.
