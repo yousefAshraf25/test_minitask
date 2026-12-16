@@ -80,3 +80,20 @@ def rename_task(tasks, old_task, new_task):
         return False
     tasks[index] = new_task
     return True
+
+def complete_task(tasks, task):
+    """Mark a task as completed by adding a check mark."""
+    if not isinstance(tasks, list):
+        raise TypeError("tasks must be a list")
+    if not isinstance(task, str):
+        raise TypeError("task must be a string")
+
+    try:
+        index = tasks.index(task)
+    except ValueError:
+        return False
+
+    if not tasks[index].startswith("[Done] "):
+        tasks[index] = f"[Done] {tasks[index]}"
+
+    return True
