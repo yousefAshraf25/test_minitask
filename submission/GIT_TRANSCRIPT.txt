@@ -1,0 +1,16 @@
+$ git status
+## feature/rename-task
+
+$ git log --oneline --decorate -12
+8448c20 (HEAD -> feature/rename-task) docs: include feature branch diagram and commands
+0358004 test: record final pytest results
+afdc6b5 docs: finalize MiniTask practical evidence
+9f902b6 docs: record final git verification
+9ec007b docs: add defect and collaboration submission evidence
+45a8c6f feat: add task renaming with tests
+837f616 (main) docs: add branch diagram and submission guide
+77b555c docs: add practical submission evidence
+44330a5 test: cover listing a single task
+ae24de3 chore: ignore Python cache files
+d66f638 test: add requirement-based unit tests and project guide
+e875bb5 merge: integrate task search feature
