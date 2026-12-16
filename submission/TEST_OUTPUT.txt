@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/minitask_work/MiniTask
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 18 items
+
+test_minitask.py::test_add_task_to_list PASSED                           [  5%]
+test_minitask.py::test_get_tasks_returns_all_tasks PASSED                [ 11%]
+test_minitask.py::test_get_tasks_with_one_task PASSED                    [ 16%]
+test_minitask.py::test_remove_existing_task PASSED                       [ 22%]
+test_minitask.py::test_get_tasks_with_empty_list PASSED                  [ 27%]
+test_minitask.py::test_remove_missing_task PASSED                        [ 33%]
+test_minitask.py::test_count_tasks_with_empty_list PASSED                [ 38%]
+test_minitask.py::test_add_task_rejects_empty_name PASSED                [ 44%]
+test_minitask.py::test_add_task_rejects_non_string_name PASSED           [ 50%]
+test_minitask.py::test_search_tasks_parametrized[book-expected0] PASSED  [ 55%]
+test_minitask.py::test_search_tasks_parametrized[REPORT-expected1] PASSED [ 61%]
+test_minitask.py::test_search_tasks_parametrized[buy-expected2] PASSED   [ 66%]
+test_minitask.py::test_search_tasks_parametrized[missing-expected3] PASSED [ 72%]
+test_minitask.py::test_rename_existing_task PASSED                       [ 77%]
+test_minitask.py::test_rename_missing_task_does_not_change_list PASSED   [ 83%]
+test_minitask.py::test_rename_task_strips_new_name PASSED                [ 88%]
+test_minitask.py::test_rename_task_rejects_empty_new_name PASSED         [ 94%]
+test_minitask.py::test_rename_task_rejects_non_string_new_name PASSED    [100%]
+
+============================== 18 passed in 0.05s ==============================

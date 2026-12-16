@@ -2,7 +2,7 @@
 
 import pytest
 
-from minitask import add_task, count_tasks, get_tasks, remove_task, search_tasks
+from minitask import add_task, count_tasks, get_tasks, remove_task, rename_task, search_tasks
 
 
 @pytest.fixture
@@ -81,3 +81,37 @@ def test_add_task_rejects_non_string_name():
 def test_search_tasks_parametrized(sample_tasks, query, expected):
     """REQ-SEARCH-01: Search is case-insensitive and returns matching tasks only."""
     assert search_tasks(sample_tasks, query) == expected
+
+
+# Rename-task improvement tests
+
+def test_rename_existing_task(sample_tasks):
+    """REQ-RENAME-01: Renaming an existing task updates its first match."""
+    assert rename_task(sample_tasks, "Write report", "Submit report") is True
+    assert sample_tasks == ["Read book", "Submit report", "Buy groceries"]
+
+
+def test_rename_missing_task_does_not_change_list(sample_tasks):
+    """REQ-RENAME-02: Renaming a missing task returns False without mutation."""
+    before = sample_tasks.copy()
+    assert rename_task(sample_tasks, "Missing", "New task") is False
+    assert sample_tasks == before
+
+
+def test_rename_task_strips_new_name():
+    """REQ-RENAME-03: A renamed task is stored without surrounding whitespace."""
+    tasks = ["Old task"]
+    assert rename_task(tasks, "Old task", "  New task  ") is True
+    assert tasks == ["New task"]
+
+
+def test_rename_task_rejects_empty_new_name():
+    """REQ-RENAME-04: An empty replacement name raises ValueError."""
+    with pytest.raises(ValueError, match="new_task cannot be empty"):
+        rename_task(["Old task"], "Old task", "   ")
+
+
+def test_rename_task_rejects_non_string_new_name():
+    """REQ-RENAME-05: A non-string replacement name raises TypeError."""
+    with pytest.raises(TypeError, match="new_task must be a string"):
+        rename_task(["Old task"], "Old task", 123)
