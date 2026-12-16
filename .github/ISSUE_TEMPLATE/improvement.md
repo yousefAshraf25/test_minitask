@@ -1,7 +1,7 @@
 ---
 name: MiniTask improvement
 about: Propose a small improvement to MiniTask
- title: "[Improvement]: "
+title: "[Improvement]: "
 labels: enhancement
 ---
 

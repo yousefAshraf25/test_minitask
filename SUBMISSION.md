@@ -1,53 +1,57 @@
 # MiniTask Practical Submission
 
-## Git branch diagram
+## Repository and Git evidence
 
-```text
-main
-  |
-  o  Initial commit: add MiniTask starter file
-  |
-  o  feat: add task removal and counting
-  |\
-  | o  feature/task-search: feat: add case-insensitive task search
-  |/
-  o  merge: integrate task search feature
-  |
-  o  test: add requirement-based unit tests and project guide
-  |
-  o  chore: ignore Python cache files
-  |
-  o  test: cover listing a single task
-```
+- Starter file was committed in the existing repository history (`4c0f3e0`).
+- Existing history includes multiple meaningful commits for task removal/counting, search, and tests.
+- New feature branch: `feature/rename-task`.
+- New feature commit: `feat: add task renaming with tests`.
+- The branch is kept separate from `main`; the local PR simulation is not merged.
+- See `submission/GIT_TRANSCRIPT.txt` for the final `git status` and `git log --oneline` output.
 
-## Branch commands used
+## Maintenance category examples
 
-```bash
-git switch -c feature/task-search
-# implement case-insensitive task search
-git add minitask.py
-git commit -m "feat: add case-insensitive task search"
-git switch main
-git merge feature/task-search
-```
+See `submission/MAINTENANCE_EXAMPLES.md`.
 
-## Test files
+## Tests
 
-- `test_minitask.py` contains requirement-labelled tests.
-- It covers empty, one-task, and three-task lists.
-- It includes normal, edge, and exception cases.
-- It includes a four-input parametrized search test and a reusable `sample_tasks` fixture.
-
-## Test command and result
-
-Command:
+Run the full suite:
 
 ```bash
 python -m pytest -v
 ```
 
-Latest result before this documentation-only commit: **13 passed**.
+The suite covers empty, one-task, and three-task lists; normal, edge, and exception cases; a four-input parametrized search test; and a reusable fixture. The added rename-task tests cover successful renaming, a missing task, whitespace trimming, an empty replacement, and an invalid replacement type.
 
-## Git verification transcript
+## Defect demonstration
 
-Final verification is shown in the hand-in transcript provided with this project.
+The intentionally defective implementation is isolated under `defect_demo/before/`; it is not part of the main application. The same expected-count test fails before the correction and passes against the fixed copy under `defect_demo/after/`.
+
+Run the demonstrations separately:
+
+```bash
+python -m pytest -v defect_demo/before/count_defect_check.py
+python -m pytest -v defect_demo/after/count_defect_check.py
+```
+
+Saved outputs are `defect_demo/BEFORE_FIX_OUTPUT.txt` and `defect_demo/AFTER_FIX_OUTPUT.txt`. The complete updated suite output is saved in `submission/TEST_OUTPUT.txt`.
+
+## Local Issue and Pull Request simulation
+
+The uploaded repository has no configured Git remote. The issue, PR, and review are therefore provided as local submission artifacts, not claimed as live GitHub actions:
+
+- `submission/ISSUE_DESCRIPTION.md`
+- `submission/PR_DESCRIPTION.md`
+- `submission/PR_REVIEW_COMMENTS.md`
+- `submission/COLLABORATION_SIMULATION.md`
+- `.github/ISSUE_TEMPLATE/improvement.md`
+- `.github/PULL_REQUEST_TEMPLATE.md`
+
+## Feature branch commands
+
+```bash
+git switch -c feature/rename-task
+# implement rename_task and its tests
+git add minitask.py test_minitask.py .gitignore
+git commit -m "feat: add task renaming with tests"
+```

@@ -9,6 +9,7 @@ MiniTask is a small in-memory task manager written in Python.
 - Remove the first exact task match.
 - Search task names without case sensitivity.
 - Count tasks.
+- Rename an existing task (first exact match), with validation.
 
 ## Run the tests
 

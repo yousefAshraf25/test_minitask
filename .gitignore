@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 .venv/
 .venv-1/
+
+# Generated hand-in transcript (kept outside Git tracking)
+submission/GIT_TRANSCRIPT.txt
