@@ -1,3 +1,4 @@
+
 import pytest
 
 from minitask import (
@@ -163,5 +164,4 @@ def test_complete_task_twice_does_not_duplicate_status():
 
     assert complete_task(tasks, "Read book") is True
     assert complete_task(tasks, "[Done] Read book") is True
-
     assert tasks == ["[Done] Read book"]
