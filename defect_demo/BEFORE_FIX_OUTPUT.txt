@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.0.2, pluggy-1.6.0 -- /opt/pyvenv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.13.5', 'Platform': 'Linux-6.18.64-x86_64-with-glibc2.41', 'Packages': {'pytest': '9.0.2', 'pluggy': '1.6.0'}, 'Plugins': {'anyio': '4.13.0', 'ddtrace': '4.4.0', 'Faker': '40.1.2', 'asyncio': '1.3.0', 'cov': '7.0.0', 'json-report': '1.5.0', 'metadata': '3.1.1'}, 'PLATFORM': 'linux/amd64', 'CI': 'true'}
+rootdir: /mnt/data/minitask_work/MiniTask
+plugins: anyio-4.13.0, ddtrace-4.4.0, Faker-40.1.2, asyncio-1.3.0, cov-7.0.0, json-report-1.5.0, metadata-3.1.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 1 item
+
+defect_demo/before/count_defect_check.py::test_count_tasks_returns_actual_number FAILED [100%]
+
+=================================== FAILURES ===================================
+____________________ test_count_tasks_returns_actual_number ____________________
+
+    def test_count_tasks_returns_actual_number():
+>       assert count_tasks(["Study", "Read"]) == 2
+E       AssertionError: assert 3 == 2
+E        +  where 3 = count_tasks(['Study', 'Read'])
+
+defect_demo/before/count_defect_check.py:5: AssertionError
+=========================== short test summary info ============================
+FAILED defect_demo/before/count_defect_check.py::test_count_tasks_returns_actual_number - AssertionError: assert 3 == 2
+ +  where 3 = count_tasks(['Study', 'Read'])
+============================== 1 failed in 0.08s ===============================
