@@ -26,4 +26,4 @@ test_minitask.py::test_rename_task_strips_new_name PASSED                [ 88%]
 test_minitask.py::test_rename_task_rejects_empty_new_name PASSED         [ 94%]
 test_minitask.py::test_rename_task_rejects_non_string_new_name PASSED    [100%]
 
-============================== 18 passed in 0.04s ==============================
+============================== 18 passed in 0.05s ==============================
