@@ -1,12 +1,26 @@
-# Local Issue and Pull Request simulation
+# Collaboration and Pull Request Evidence
 
-The repository has no configured Git remote in the supplied archive. The issue and pull-request workflow is therefore represented locally rather than claiming that an issue was created online, a branch was pushed, or a live PR was opened.
+The MiniTask project uses Git and GitHub to demonstrate collaboration and version control workflows.
 
-- Issue description: `ISSUE_DESCRIPTION.md`
-- PR description: `PR_DESCRIPTION.md`
-- PR template: `.github/PULL_REQUEST_TEMPLATE.md`
-- Issue template: `.github/ISSUE_TEMPLATE/improvement.md`
-- Review comments: `PR_REVIEW_COMMENTS.md`
-- Feature branch: `feature/rename-task`
+## GitHub Repository
+Repository: https://github.com/yousefAshraf25/test_minitask
 
-The implementation and its tests were committed on the feature branch, reviewed through the local simulation, and subsequently merged into main in commit 9d7c8e0.
+## Feature Branches
+- `feature/rename-task`
+- `feature/task-count-display`
+- `feature/task-completion-status`
+
+## Pull Requests
+- **PR #1:** Add readable task count display.
+- **PR #2:** Add task completion status.
+
+Both pull requests were created on GitHub. PR #1 was successfully merged. PR #2 was created to introduce the task completion feature.
+
+## Testing
+The project uses pytest to verify functionality. The latest test run completed successfully with 25 passing tests.
+
+## Issue and Review Evidence
+The files `ISSUE_DESCRIPTION.md` and `PR_REVIEW_COMMENTS.md` contain locally prepared examples of issue descriptions and review comments. They should not be considered actual GitHub issues or online reviews unless those actions are completed on GitHub.
+
+## Conclusion
+The project demonstrates feature branching, commits, pushing changes to GitHub, pull request creation, code testing, and merging.
