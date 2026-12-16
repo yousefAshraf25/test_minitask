@@ -55,3 +55,27 @@ git switch -c feature/rename-task
 git add minitask.py test_minitask.py .gitignore
 git commit -m "feat: add task renaming with tests"
 ```
+
+## Branch diagram
+
+```text
+main
+  |
+  o  837f616 — existing completed MiniTask history
+  |\
+  | o  feature/rename-task — add task renaming with tests
+  | o  add defect and collaboration evidence
+  | o  finalize submission evidence
+  | o  record final pytest results
+```
+
+## Feature branch commands
+
+```bash
+git switch -c feature/rename-task
+git add minitask.py test_minitask.py .gitignore
+git commit -m "feat: add task renaming with tests"
+# Add the local issue, PR, defect evidence, and review artifacts.
+git add .github defect_demo submission SUBMISSION.md README.md
+git commit -m "docs: add defect and collaboration submission evidence"
+```
