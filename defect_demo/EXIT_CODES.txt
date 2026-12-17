@@ -1,2 +1,0 @@
-Before-fix exit code: 1
-After-fix exit code: 0
